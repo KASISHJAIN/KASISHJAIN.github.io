@@ -8,7 +8,7 @@ const HERO = {
   eyebrow: 'Computer Engineering · UT Dallas',
   name: 'Kasish Jain.',
   tagline: 'Engineering reliable systems —<br>where hardware meets software.',
-  bio: "Sophomore at UTD's Collegium V Honors College. I build at the intersection of embedded systems, computer vision, and real-world impact.",
+  bio: "Junior at UTD's Collegium V Honors College. I build at the intersection of embedded systems, computer vision, and real-world impact.",
   stats: [
     { number: '8+', label: 'Projects' },
     { number: '12', label: 'Campus orgs' },
@@ -16,8 +16,8 @@ const HERO = {
     { number: "'28", label: 'Graduating' },
   ],
   status: [
-    { key: 'Building', val: '<strong>Orientation Leader</strong> — UTD Summer 2026<br><strong>AI/ML Fellow</strong> — Break Through Tech · Cornell Tech' },
-    { key: 'Open to',  val: '<strong>Summer 2026</strong> internships' },
+    { key: 'Building', val: '<strong>AI Studio Fellow</strong> — Break Through Tech · Verizon fraud-detection project' },
+    { key: 'Open to',  val: '<strong>Summer 2027</strong> internships' },
     { key: 'Focus',    val: 'Embedded · Applied AI · SWE' },
     { key: 'Location', val: 'McKinney, TX · Open to relocation' },
   ],
@@ -26,8 +26,8 @@ const HERO = {
 /* ── ABOUT ── */
 const ABOUT = {
   paragraphs: [
-    `I'm <strong>Kasish Jain</strong>, a Computer Engineering student at UT Dallas (Collegium V Honors, GPA 3.52) and a recipient of the <strong>Academic Excellence Scholarship</strong> and <strong>UTDesign EPICS Special Commendation Award</strong>. I build at the intersection of hardware, software, AI, cybersecurity, and computer vision — problems where a bug has physical consequences and reliability isn't optional.`,
-    `I'm seeking <strong>Summer 2026 internships</strong> in embedded systems, software engineering, or applied AI. I bring hardware intuition, software depth, and a bias toward building things that actually work — not just in theory, but under stress. Whether integrating sensors on microcontrollers, designing fail-safe control logic, or building full-stack applications, I focus on turning complex ideas into reliable, working systems.`,
+    `I'm <strong>Kasish Jain</strong>, a Computer Engineering student at UT Dallas (Collegium V Honors, GPA 3.33) and a recipient of the <strong>Academic Excellence Scholarship</strong> and <strong>UTDesign EPICS Special Commendation Award</strong>. I build at the intersection of hardware, software, AI, cybersecurity, and computer vision — problems where a bug has physical consequences and reliability isn't optional.`,
+    `I'm seeking <strong>Summer 2027 internships</strong> in embedded systems, software engineering, or applied AI. I bring hardware intuition, software depth, and a bias toward building things that actually work — not just in theory, but under stress. Whether integrating sensors on microcontrollers, designing fail-safe control logic, or building full-stack applications, I focus on turning complex ideas into reliable, working systems.`,
   ],
 };
 
@@ -38,7 +38,7 @@ const PROJECTS = {
     title: 'Vision-Based Secure Control Panel',
     summary: 'Gesture-controlled security system where computer vision detects user intent, but all behavior is enforced by an Arduino-based FSM to ensure safe operation under unreliable inputs.',
     problem: "Gesture-based interfaces are prone to noise, misclassification, and inconsistent input. Directly mapping vision outputs to hardware actions can result in unsafe or unpredictable behavior. The challenge was to design a system that allows natural gesture interaction while guaranteeing that incorrect inputs cannot trigger unsafe state transitions.",
-    built: "Developed a real-time gesture recognition system using OpenCV and MediaPipe to classify hand gestures from webcam input. Implemented stability gating and cooldown logic to ensure that only consistent, intentional gestures generate commands.\n\nDesigned an Arduino-based control layer that enforces system behavior using a finite state machine with three states: ACTIVE, ARMED, and ALERT. Established serial communication between Python and Arduino, where commands are validated against the current state and invalid transitions are explicitly ignored.\n\nBuilt a hardware feedback system using an RGB LED, white LED, and active buzzer to represent system state and urgency. Implemented non-blocking timing patterns using millis() to ensure continuous responsiveness while signaling different states and alert conditions, including a distinct panic override behavior.",
+    built: "Developed a real-time gesture recognition system using OpenCV and MediaPipe to classify hand gestures from webcam input. Implemented stability gating and cooldown logic to ensure that only consistent, intentional gestures generate commands.\n\nDesigned an Arduino-based control layer that enforces system behavior using a finite state machine with four states: IDLE, ARMED, ACTIVE, and ALERT. Established serial communication between Python and Arduino, where commands are validated against the current state and invalid transitions are explicitly ignored.\n\nBuilt a hardware feedback system using an RGB LED, white LED, and active buzzer to represent system state and urgency. Implemented non-blocking timing patterns using millis() to ensure continuous responsiveness while signaling different states and alert conditions, including a distinct panic override behavior.",
     insight: "Separating perception from control was critical. By ensuring that the vision layer could only suggest commands and never enforce them, the system remains safe even when gesture detection is incorrect or unstable. Designing around failure cases first led to a more robust and realistic architecture that reflects how safety-critical systems are built.",
     tech: ['OpenCV', 'MediaPipe', 'Python', 'Arduino', 'Finite State Machine', 'Serial Communication', 'C/C++', 'RGB LED', 'millis()'],
     github: 'https://github.com/KASISHJAIN/Vision-Based-Secure-Control-Panel',
@@ -54,12 +54,12 @@ const PROJECTS = {
     github: 'https://github.com/acm-projects/Memoir',
   },
   rocketry: {
-    tag: 'Embedded · Hardware · Aerospace · Sep 2025–Present',
+    tag: 'Embedded · Hardware · Aerospace · Sep–Dec 2025',
     title: 'L1 Rocketry Avionics System',
     summary: 'Onboard avionics architected for a high-G launch environment — where hardware reliability and software precision have immediate physical consequences.',
     problem: "High-acceleration launches create extreme physical stress that causes traditional electronics to fail. I needed to design an avionics suite that could maintain 100% sensor uptime and data integrity while subject to high-G forces, vibration, and constrained power and compute resources.",
     built: "Hardware Stack: Integrated ESP32 microcontrollers with BMP280 pressure/altitude sensors and an SD module for local telemetry.\n\nAssembly: Performed high-precision soldering and strategic component placement to ensure vibration resistance.\n\nLogic: Programmed real-time data logging and telemetry protocols in C++ to capture flight metrics without blocking critical system cycles.\n\nValidation: Conducted rigorous system validation and hardware debugging during assembly and pre-flight testing to ensure stable I2C/SPI communication under stress.",
-    insight: "High-G environments treat 'minor' hardware oversights as catastrophic failures. This project taught me to prioritize failure-aware design — specifically how to use post-flight SD-logged data to reconstruct system behavior that is impossible to observe in real-time. It reinforced that in embedded systems, the most elegant code is the most predictable code.",
+    insight: "High-G environments treat 'minor' hardware oversights as catastrophic failures. This project taught me to prioritize failure-aware design — specifically how to design SD logging so system behavior that is impossible to observe in real-time can be reconstructed afterward. It reinforced that in embedded systems, the most elegant code is the most predictable code.",
     tech: ['ESP32', 'BMP280', 'C/C++', 'SD Logging', 'I2C/SPI', 'Soldering', 'Real-Time Telemetry', 'Embedded Systems'],
     github: 'https://github.com/JFMcCM/AIAA-Rocketry',
   },
@@ -127,13 +127,13 @@ const INVOLVEMENT = [
     num: '01', date: 'Summer 2026',
     org: 'UTD Orientation Leader',
     role: 'Orientation Leader',
-    desc: 'Selected as a UTD Orientation Leader — guiding incoming students through the transition to university life and representing the Comet community.',
+    desc: 'Served as a UTD Orientation Leader — guided incoming students through the transition to university life and represented the Comet community.',
   },
   {
     num: '02', date: 'Mar 2026–Present',
     org: 'Break Through Tech AI — Cornell Tech',
-    role: 'AI & ML Fellow',
-    desc: 'Selected as an AI & ML Fellow through Break Through Tech at Cornell Tech — a competitive program focused on applied machine learning and real-world AI system development. Engaging in hands-on project work, mentorship, and industry collaboration at the intersection of hardware-aware AI and responsible system design.',
+    role: 'AI Studio Fellow · Verizon Challenge',
+    desc: 'Selected as an AI & ML Fellow through Break Through Tech at Cornell Tech, then into the Fall 2026 AI Studio on a Verizon challenge project. Currently building a classifier that detects forged identity documents and a fraud-detection agent that flags documents for human review.',
   },
   {
     num: '03', date: 'Feb 2026–Present',
@@ -151,7 +151,7 @@ const INVOLVEMENT = [
     num: '05', date: 'Sep 2025–Present',
     org: 'AIAA UTD',
     role: 'Comet Rocketry L1 · Avionics',
-    desc: 'Designing ESP32-based avionics and telemetry logging for a high-G launch. Currently conducting pre-flight system validation and sensor stress-testing.',
+    desc: 'Designed ESP32-based avionics and telemetry logging for a high-G launch vehicle, and ran pre-flight system validation and sensor stress-testing.',
   },
   {
     num: '06', date: 'Sep 2025–Present',
@@ -207,6 +207,12 @@ const INVOLVEMENT = [
     role: 'Mentee · UTD Road Warriors',
     desc: 'Engaged in commuter community-building events and received mentorship focused on balancing academics, involvement, and personal growth.',
   },
+  {
+    num: '15', date: 'Jun–Aug 2023',
+    org: 'Meshtek Inc.',
+    role: 'Software/Engineering Intern',
+    desc: 'Developed a cross-platform application for 10+ institutional clients and built a 500+ profile dataset that improved tool retrieval accuracy.',
+  },
 ];
 
 /* ── SKILLS ── */
@@ -236,8 +242,13 @@ const SKILLS = [
 /* ── UPDATES (newest first) ── */
 const UPDATES = [
   {
-    date: 'May 2026',
-    text: '<strong>UTD Orientation Leader — Upcoming.</strong> Selected as a UTD Orientation Leader for Summer 2026 — guiding incoming students through their transition to university life.',
+    date: 'Aug 2026',
+    text: '<strong>Started Break Through Tech AI Studio — Verizon Challenge.</strong> Working on a forged-ID detection classifier (HOG/LBP features with SVM and random forest) and a fraud-detection agent that approves, rejects or flags documents for human review.',
+    tag: 'Break Through Tech · AI/ML · Verizon',
+  },
+  {
+    date: 'Summer 2026',
+    text: '<strong>Completed UTD Orientation Leader.</strong> Served as a UTD Orientation Leader over Summer 2026 — guided incoming students through their transition to university life.',
     tag: 'Leadership · UTD · Orientation',
   },
   {
@@ -254,11 +265,6 @@ const UPDATES = [
     date: 'Mar 2026',
     text: '<strong>Selected — Break Through Tech AI at Cornell Tech.</strong> Accepted as an AI & ML Fellow in a competitive program focused on applied ML and real-world AI system development.',
     tag: 'Cornell Tech · AI/ML · Fellowship',
-  },
-  {
-    date: 'Apr 2026',
-    text: '<strong>L1 Rocketry Launch — Upcoming.</strong> Finalizing avionics hardware for the scheduled flight window.',
-    tag: 'AIAA UTD · Embedded · Upcoming',
   },
   {
     date: 'Feb 2026',
@@ -309,7 +315,7 @@ const UPDATES = [
 
 /* ── CONTACT ── */
 const CONTACT = {
-  heading: 'Open to internships<br>for Summer 2026.',
+  heading: 'Open to internships<br>for Summer 2027.',
   sub: "Interested in embedded systems, software engineering, and applied AI. If you're building something interesting, reach out.",
   press: {
     text: 'As featured in',
