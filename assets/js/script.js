@@ -158,6 +158,11 @@
       <div class="stat-label">${s.label}</div>
     </div>`).join('');
 })();
+
+(function() {
+  const el=document.getElementById('hero-bio'); 
+  if(el) el.innerHTML=HERO.bio;
+})();
  
 /* Involvement cards */
 (function () {
@@ -224,7 +229,8 @@
   const grid = document.getElementById('projects-grid');
   if (!grid) return;
  
-  const ORDER = ['scrubai', 'braille', 'vision', 'memoir', 'solar', 'rocketry', 'jiramate', 'pantryfy'];
+  const ORDER = ['shutdown', 'rtos', 'fraud', 'scrubai', 'braille',
+               'rocketry', 'vision', 'memoir', 'solar', 'jiramate', 'pantryfy'];
  
   grid.innerHTML = ORDER.map(id => {
     const p = PROJECTS[id];
