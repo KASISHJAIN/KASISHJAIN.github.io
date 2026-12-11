@@ -46,7 +46,7 @@ const PROJECTS = {
     built: "Grader first: Before building any interface, I wrote a grader against the sponsor's answer keys, so every change I made afterward had to prove itself against the data instead of against my intuition. The finished detection and planning code found 23 of 23 fault events with no false alarms.\n\nCost model: Detection isn't enough — someone has to act. I modelled the cost of each possible response (ignore, schedule maintenance, shut down now) and had the system recommend the cheapest effective one. Worst case dropped from $12,000 to $3,088.\n\nLive hardware twin: Rather than trusting historical data alone, I built a twin on an ESP32-S3 — water-level sensor and an inertial sensor on an L298N-driven pump motor — streaming telemetry over Wi-Fi every 2 seconds through the same ingestion and detection path as the production data. If it worked on one and not the other, the pipeline was the problem, not the model.\n\nOperator console: Shipped a React and TypeScript interface with prioritized alerts, trend charts and a what-if replay, plus debugging of boot-mode, power-reset and loose-contact faults on the board itself.",
     insight: "The hardest part was the threshold, not the detector. Too sensitive and you cry wolf; too loose and you miss the shutdown you were hired to prevent. The cost model is what let me answer that with a number instead of a feeling — and that reframing, from 'is this a fault' to 'what is the cheapest correct response,' is the part I'd carry into any monitoring system.",
     tech: ['ESP32-S3', 'C++', 'Python', 'FastAPI', 'React', 'TypeScript', 'Sensor Telemetry', 'Wi-Fi', 'L298N Motor Driver', 'Cost Modelling'],
-    github: 'https://github.com/KASISHJAIN/beat-the-shutdown',,
+    github: 'https://github.com/KASISHJAIN/beat-the-shutdown',
   },
   rtos: {
     tag: 'Embedded · RTOS · Firmware · 2026',
@@ -66,7 +66,7 @@ const PROJECTS = {
     built: "The agent: Built with LangChain and a local large language model running in Ollama. It calls the team's forged-identification classifier as a tool, then makes a three-way decision — approve, route to human review, or reject — and writes an explanation of why.\n\nThreshold tuning: I own the decision thresholds. Reject too aggressively and real customers are turned away; approve too freely and fraud gets through. I settled at roughly 1% of genuine identifications auto-rejected, with anything uncertain routed to a human rather than decided by the model.\n\nClassifier integration: The team's classifier uses histogram-of-oriented-gradients and local-binary-pattern features feeding support vector machine, random forest and XGBoost models, reaching about 92% cross-validated accuracy as a team result.",
     insight: "The expensive mistake isn't being unsure — it's being confidently wrong. Designing the agent around a three-way decision instead of a binary one meant uncertainty became a real answer with a real destination, rather than a number that gets rounded to yes or no. The human-in-the-loop path isn't a fallback; it's the feature.",
     tech: ['LangChain', 'Ollama', 'Python', 'scikit-learn', 'XGBoost', 'HOG / LBP Features', 'Agent Tool Use', 'Human-in-the-Loop'],
-    github: 'https://github.com/Break-Through-Tech/Telecom-2B-classification-and-fraud-detection-for-sensitive-documents',,
+    github: 'https://github.com/Break-Through-Tech/Telecom-2B-classification-and-fraud-detection-for-sensitive-documents',
   },
   scrubai: {
     tag: 'Computer Vision · Healthcare · WEHack UTD 2026 · Millennium Fellowship',
