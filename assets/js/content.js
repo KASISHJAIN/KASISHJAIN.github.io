@@ -47,6 +47,7 @@ const PROJECTS = {
     insight: "The hardest part was the threshold, not the detector. Too sensitive and you cry wolf; too loose and you miss the shutdown you were hired to prevent. The cost model is what let me answer that with a number instead of a feeling — and that reframing, from 'is this a fault' to 'what is the cheapest correct response,' is the part I'd carry into any monitoring system.",
     tech: ['ESP32-S3', 'C++', 'Python', 'FastAPI', 'React', 'TypeScript', 'Sensor Telemetry', 'Wi-Fi', 'L298N Motor Driver', 'Cost Modelling'],
     github: 'https://github.com/KASISHJAIN/beat-the-shutdown',
+    devpost: 'https://devpost.com/software/beat-the-shutdown',
   },
   rtos: {
     tag: 'Embedded · RTOS · Firmware · 2026',

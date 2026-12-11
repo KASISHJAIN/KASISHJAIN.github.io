@@ -243,14 +243,19 @@
       ? `<a href="${p.press.url}" target="_blank" class="press-badge" onclick="event.stopPropagation()">
            <span class="press-badge-dot"></span>${p.press.label}
          </a>` : '';
-
+    
+    const devpostHTML = p.devpost
+      ? `<a href="${p.devpost}" target="_blank" class="press-badge" onclick="event.stopPropagation()">
+           <span class="press-badge-dot"></span>Devpost &#x2197;&#xFE0E;
+         </a>` : '';
+         
     return `
       <div class="project-card" onclick="openModal('${id}')">
         ${winnerHTML}
         <span class="project-tag">${p.tag}</span>
         <h3 class="project-title">${p.title}</h3>
         <p class="project-summary">${p.summary}</p>
-        ${pressHTML}
+        ${pressHTML}${devpostHTML}
         <div class="project-tech">
           ${p.tech.slice(0, 5).map(t => `<span class="tech-tag">${t}</span>`).join('')}
         </div>
